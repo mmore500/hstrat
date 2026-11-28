@@ -19,6 +19,7 @@ from ._format_cli_description import format_cli_description
 from ._get_hstrat_version import get_hstrat_version
 from ._jit import jit
 from ._log_context_duration import log_context_duration
+from ._reversed_range import reversed_range_jit
 
 
 @jit(nopython=True)
@@ -32,7 +33,7 @@ def alifestd_mark_sackin_index_asexual_fast_path(
 
     # Accumulate Sackin index (bottom-up)
     # sackin[node] = sum over children c of (sackin[c] + num_leaves[c])
-    for idx in range(n - 1, -1, -1):  # reversed enumerate
+    for idx in reversed_range_jit(n):
         ancestor_id = ancestor_ids[idx]
         if ancestor_id != idx:  # Not a root
             sackin_index[ancestor_id] += sackin_index[idx] + num_leaves[idx]
