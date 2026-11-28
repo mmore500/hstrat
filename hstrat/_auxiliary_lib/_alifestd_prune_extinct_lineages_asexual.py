@@ -24,7 +24,7 @@ from ._format_cli_description import format_cli_description
 from ._get_hstrat_version import get_hstrat_version
 from ._jit import jit
 from ._log_context_duration import log_context_duration
-from ._reversed_range import reversed_range_jit
+from ._reversed_enumerate import reversed_enumerate_jit
 from ._unfurl_lineage_with_contiguous_ids import (
     unfurl_lineage_with_contiguous_ids,
 )
@@ -80,8 +80,8 @@ def _create_has_extant_descendant_contiguous_sorted(
     """Implementation detail for alifestd_prune_extinct_lineages_asexual."""
 
     has_extant_descendant = extant_mask.copy()
-    for id_ in reversed_range_jit(len(ancestor_ids)):
-        has_extant_descendant[ancestor_ids[id_]] |= has_extant_descendant[id_]
+    for id_, ancestor_id in reversed_enumerate_jit(ancestor_ids):
+        has_extant_descendant[ancestor_id] |= has_extant_descendant[id_]
 
     return has_extant_descendant
 

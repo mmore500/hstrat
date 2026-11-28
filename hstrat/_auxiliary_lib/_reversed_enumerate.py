@@ -37,4 +37,6 @@ def reversed_enumerate(
         yield (i, sequence[i])
 
 
-reversed_enumerate_jit = jit(nopython=True)(reversed_enumerate)
+# no cache, as numba can't use generators loaded from cache within other
+# jit-compiled functions (KeyError)
+reversed_enumerate_jit = jit(nopython=True, cache=False)(reversed_enumerate)

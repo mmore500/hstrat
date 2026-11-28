@@ -22,7 +22,7 @@ from ._format_cli_description import format_cli_description
 from ._get_hstrat_version import get_hstrat_version
 from ._jit import jit
 from ._log_context_duration import log_context_duration
-from ._reversed_range import reversed_range_jit
+from ._reversed_enumerate import reversed_enumerate_jit
 
 
 @jit(nopython=True)
@@ -61,8 +61,7 @@ def _colless_like_fast_path(
         f_size[idx] = math.log(k + math.e)
 
     # Accumulate f-size bottom-up (add children's f-sizes to parent)
-    for idx in reversed_range_jit(n):
-        ancestor_id = ancestor_ids[idx]
+    for idx, ancestor_id in reversed_enumerate_jit(ancestor_ids):
         if ancestor_id != idx:  # Not a root
             f_size[ancestor_id] += f_size[idx]
 
@@ -112,8 +111,7 @@ def _colless_like_fast_path(
 
     # Accumulate subtree Colless-like index bottom-up
     colless_like = np.zeros(n, dtype=np.float64)
-    for idx in reversed_range_jit(n):
-        ancestor_id = ancestor_ids[idx]
+    for idx, ancestor_id in reversed_enumerate_jit(ancestor_ids):
         colless_like[idx] += local_balance[idx]
         if ancestor_id != idx:  # Not a root
             colless_like[ancestor_id] += colless_like[idx]

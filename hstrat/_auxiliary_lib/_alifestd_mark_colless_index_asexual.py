@@ -23,7 +23,7 @@ from ._format_cli_description import format_cli_description
 from ._get_hstrat_version import get_hstrat_version
 from ._jit import jit
 from ._log_context_duration import log_context_duration
-from ._reversed_range import reversed_range_jit
+from ._reversed_enumerate import reversed_enumerate_jit
 
 
 @jit(nopython=True)
@@ -51,8 +51,7 @@ def alifestd_mark_colless_index_asexual_fast_path(
 
     # Reverse pass: accumulate subtree colless bottom-up
     colless_index = np.zeros(n, dtype=np.int64)
-    for idx in reversed_range_jit(n):
-        ancestor_id = ancestor_ids[idx]
+    for idx, ancestor_id in reversed_enumerate_jit(ancestor_ids):
         colless_index[idx] += local_colless[idx]
         if ancestor_id != idx:  # Not a root
             colless_index[ancestor_id] += colless_index[idx]
